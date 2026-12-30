@@ -134,26 +134,18 @@ Chosen to compensate for the very small training set (~30 images per class):
 
 ---
 
-## MAE & MSE vs. Accuracy
 
-**Conclusion:** MAE and MSE are regression metrics and are **not suitable replacements for Accuracy** in classification tasks:
-1. **Nominal Labels:** Class indices (0–9 or 0–16) are categorical identifiers; numerical distance between labels has no semantic meaning.
-2. **Misleading Penalties:** MSE penalizes predicting class 9 instead of 0 much more heavily than predicting class 1 instead of 0, even though both are equally wrong.
-3. **Optimization Issues:** Applying MSE to Softmax outputs produces weak/saturated gradients; Cross-Entropy is the standard loss for classification.
-4. **Auxiliary Use Only:** MSE between one-hot targets and predicted probabilities (Brier Score) can be logged as a calibration metric, but not as the primary evaluation metric.
+## Datasets & Download Links
 
----
+> **Important Note:** Due to GitHub's file size limit (100 MB), the raw dataset files are **not included** in this repository. Please download them from the official links below and place them next to the notebook before running.
 
-## Project Structure
+### 1. CIFAR-10
+- **Description:** 60,000 RGB images (`32×32×3`) across 10 classes — 50,000 training images and 10,000 test images.
+- **Official Page:** [https://www.cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html)
+- **Direct Download (Python version, 163 MB):** [cifar-10-python.tar.gz](https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz)
 
-```text
-projrct-DL/
-├── data/
-│   ├── cifar-10-python.tar.gz
-│   ├── 17flowers.tgz
-│   ├── datasplits.mat
-│   ├── cifar-10-batches-py/
-│   └── jpg/
-├── project-DL.ipynb
-├── README.md
-└── .gitignore
+### 2. Oxford 17 Category Flower Dataset (Flower 17 / 10-17)
+- **Description:** 1,360 RGB images across 17 classes (80 images per class) with variable resolutions and large variations in scale, pose, and lighting. Standard splits (`trn1`, `tst1`) are loaded from `datasplits.mat`.
+- **Official Page:** [https://www.robots.ox.ac.uk/~vgg/data/flowers/17/](https://www.robots.ox.ac.uk/~vgg/data/flowers/17/)
+- **Direct Download (Images):** [17flowers.tgz](https://www.robots.ox.ac.uk/~vgg/data/flowers/17/17flowers.tgz)
+- **Direct Download (Splits):** [datasplits.mat](https://www.robots.ox.ac.uk/~vgg/data/flowers/17/datasplits.mat)
