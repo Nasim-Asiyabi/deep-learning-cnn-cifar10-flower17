@@ -1,4 +1,4 @@
-🌹# Deep Learning Assignment: CNN Image Classification on CIFAR-10 and Oxford Flower 17
+# 🌹Deep Learning Assignment: CNN Image Classification on CIFAR-10 and Oxford Flower 17
 
 Implementation and evaluation of Convolutional Neural Networks (CNNs) for image classification on two datasets—**CIFAR-10** and the **Oxford 17 Category Flower Dataset (Flower 17 / 10-17)**—using TensorFlow/Keras.
 
